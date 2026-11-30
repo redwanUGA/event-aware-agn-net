@@ -1,7 +1,7 @@
 %  MDPI Algorithms submission. Built from the shared section sources by eaagn/to_mdpi.py;
 %DIF LATEXDIFF DIFFERENCE FILE
 %DIF DEL ../revision/submitted_v1/main.tex   Wed Nov 25 16:49:39 2026
-%DIF ADD main.tex                            Thu Nov 26 23:23:23 2026
+%DIF ADD main.tex                            Mon Nov 30 06:24:25 2026
 %  numbers are filled from paper/numbers.json by eaagn/render.py.
 %=================================================================
 \documentclass[algorithms,article,submit,pdftex,oneauthor]{Definitions/mdpi}
@@ -599,31 +599,25 @@ For latency we run batch-1 streaming on one pinned core of a central processing 
 \DIFdelbegin \paragraph*{\DIFdel{Use of generative AI}} %DIFAUXCMD
 \DIFdel{Generative AI }\DIFdelend \DIFaddbegin \subsection{\DIFadd{Use of Generative AI and Reproducibility}}
 \label{sec:genai}
-\DIFadd{An AI assistant }\DIFaddend (Claude Opus~5.5, Anthropic) was used \DIFaddbegin \DIFadd{extensively }\DIFaddend in this study\DIFdelbegin \DIFdel{to help write the experiment and analysis code, run }\DIFdelend \DIFaddbegin \DIFadd{, under the author's direction. Table~\ref{tab:genai} states which stages it performed. The research question and the central idea, training the update controller on the counterfactual consequence of skipping rather than on representation change, were the author's. The assistant proposed the detailed experimental protocol, wrote the code, ran }\DIFaddend the experiments on the \DIFdelbegin \DIFdel{computing cluster, analyse the results and draft }\DIFdelend \DIFaddbegin \DIFadd{university computing cluster under the author's account (every login required the author's two-factor approval), wrote the analysis scripts, drafted Proposition~\ref{prop:bound} and its proof, drafted the interpretation of the results and drafted }\DIFaddend the manuscript text. The author \DIFdelbegin \DIFdel{reviewed and verified all code}\DIFdelend \DIFaddbegin \DIFadd{set the research direction, made or approved every design and reporting decision, reviewed the code, results and text, and takes full responsibility for the content.
+\DIFadd{The author conceived the research question and the central idea of this study, training the update controller on the counterfactual consequence of skipping rather than on representation change, directed the research, approved every design and reporting decision, reviewed the code, results and text, and takes full responsibility for the content. An AI assistant }\DIFaddend (Claude Opus~5.5, Anthropic) \DIFdelbegin \DIFdel{was used in this study to help write the experiment and analysis code, run }\DIFdelend \DIFaddbegin \DIFadd{supported the work under the author's direction: it helped detail the experimental protocol, wrote the code and analysis scripts, ran }\DIFaddend the experiments on the \DIFdelbegin \DIFdel{computing cluster, analyse the results and draft }\DIFdelend \DIFaddbegin \DIFadd{university computing cluster under the author's account, and drafted the proof of Proposition~\ref{prop:bound}, the interpretation of the results and }\DIFaddend the manuscript text\DIFdelbegin \DIFdel{. The author reviewedand verified all code}\DIFdelend \DIFaddbegin \DIFadd{, all of which the author reviewed. Table~\ref{tab:genai} summarises the division of work.
 
 }
 
-\DIFadd{Two measures make the results independent of the AI tool. First, every result value in the paper (all tables and figures and the results quoted in the text) is written into the manuscript from the result files by a script (}\texttt{\DIFadd{analyze.py}}\DIFaddend , \DIFdelbegin \DIFdel{results and text (see Acknowledgments). }\DIFdelend \DIFaddbegin \texttt{\DIFadd{analyze\_rev.py}}\DIFadd{, }\texttt{\DIFadd{render.py}}\DIFadd{), so a table cannot disagree with the logs; only dataset facts and a few rounded summary comparisons are typed in the text. Second, the complete code, configurations, job lists, training logs, per-recording results, trained weights and data splits are public at }\url{https://github.com/redwanUGA/event-aware-agn-net} \DIFadd{(release }\texttt{\DIFadd{v1.1-revision1}}\DIFadd{). Every table and figure can be regenerated from these files with the commands in the repository's README, without any AI tool; retraining needs only the public datasets and one GPU.
-
-}\DIFaddend 
+\DIFadd{The results do not depend on the AI tool. Every result value in the paper (all tables and figures and the results quoted in the text) is written into the manuscript from the result files by a script (}\texttt{\DIFadd{analyze.py}}\DIFaddend , \DIFdelbegin \DIFdel{results and text (see Acknowledgments)}\DIFdelend \DIFaddbegin \texttt{\DIFadd{analyze\_rev.py}}\DIFadd{, }\texttt{\DIFadd{render.py}}\DIFadd{), so a table cannot disagree with the logs; only dataset facts and a few rounded summary comparisons are typed in the text. The complete code, configurations, job lists, training logs, per-recording results, trained weights and data splits are public at }\url{https://github.com/redwanUGA/event-aware-agn-net} \DIFadd{(release }\texttt{\DIFadd{v1.1-revision1}}\DIFadd{), and every table and figure can be regenerated from them with the commands in the repository's README, without any AI tool}\DIFaddend .
 
 \DIFaddbegin \begin{table}[H]
 \caption{\DIFaddFL{Division of work between the author and the AI assistant.}\label{tab:genai}}
 \centering
 \footnotesize
-\begin{tabular}{p{0.34\textwidth}p{0.6\textwidth}}
+\begin{tabular}{p{0.47\textwidth}p{0.47\textwidth}}
 \toprule
-\textbf{Stage} & \textbf{Who} \\
+\textbf{Author} & \textbf{AI assistant (under the author's direction)} \\
 \midrule
-Research question, central idea & Author \\
-Experimental design and protocol & Assistant proposed; author reviewed and approved \\
-Code (models, training, metrics, runtimes) & Assistant wrote; author reviewed; released in full \\
-Running experiments on the cluster & Assistant prepared and submitted the jobs; author approved every login \\
-Interpretation of results and conclusions & Assistant drafted; author reviewed and decided \\
-Literature search and citations & Assistant drafted; author reviewed \\
-Statistical analysis, tables, figures & Assistant wrote the scripts; numbers are filled in automatically from logged results \\
-Proposition~\ref{prop:bound} and its proof & Assistant drafted; author reviewed \\
-Manuscript text and responses to reviewers & Assistant drafted; author revised and approved \\
+Research question and central idea & Detailed experimental protocol (proposed for approval) \\
+Research direction; approval of every design and reporting decision & Code for models, training, metrics and runtimes; analysis scripts \\
+Approval of every cluster login (two-factor) & Preparing and submitting the cluster jobs \\
+Review of code, results, proof and text & Drafts of the proof of Proposition~\ref{prop:bound}, the interpretation of results, the manuscript text and the responses to reviewers \\
+Final responsibility for the content & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -814,7 +808,7 @@ Future work includes \DIFdelbegin \DIFdel{a cheaper controller, multi-step utili
 
 \DIFdelbegin %DIFDELCMD < \acknowledgments{The author acknowledges the Georgia Advanced Computing Resource Center (GACRC) at the University of Georgia for providing the computing resources used in this study. During the preparation of this study, the author used Claude Opus~5.5 (Anthropic) for the purposes of writing experiment and analysis code, running the experiments, analysing the results and drafting the manuscript text. The author has reviewed and edited the output and takes full responsibility for the content of this publication.}
 %DIFDELCMD < %%%
-\DIFdelend \DIFaddbegin \acknowledgments{The author acknowledges the Georgia Advanced Computing Resource Center (GACRC) at the University of Georgia for providing the computing resources used in this study. During the preparation of this study, the author used Claude Opus~5.5 (Anthropic) for the purposes of proposing the detailed experimental protocol, writing experiment and analysis code, running the experiments, drafting Proposition~1 and its proof, drafting the interpretation of the results and drafting the manuscript text (see Section~\ref{sec:genai} and Table~\ref{tab:genai}). The author has reviewed and edited the output and takes full responsibility for the content of this publication.}
+\DIFdelend \DIFaddbegin \acknowledgments{The author acknowledges the Georgia Advanced Computing Resource Center (GACRC) at the University of Georgia for providing the computing resources used in this study. During the preparation of this study, the author used Claude Opus~5.5 (Anthropic), under the author's direction, to help detail the experimental protocol, write the code and analysis scripts, run the experiments, and draft the proof of Proposition~1, the interpretation of the results and the manuscript text (see Section~\ref{sec:genai} and Table~\ref{tab:genai}). The author conceived the study, directed it, reviewed and edited all output, and takes full responsibility for the content of this publication.}
 \DIFaddend 
 
 \conflictsofinterest{The author declares no conflicts of interest.}
